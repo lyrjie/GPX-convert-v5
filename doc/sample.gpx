@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" creator="GPX Route Generator" version="1.1"
+    xmlns="http://www.topografix.com/GPX/1/1"
+    xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
+    <metadata>
+        <name>Круговой маршрут 01-04</name>
+        <desc>Маршрут через точки 01-04 с возвратом в начало</desc>
+        <time>2024-01-15T12:00:00Z</time>
+    </metadata>
+
+    <!-- Waypoints -->
+    <wpt lat="60.148500" lon="30.581917">
+        <name>01</name>
+        <sym>Flag, Blue</sym>
+        <type>Start</type>
+        <extensions>
+            <color>FF0000FF</color>
+        </extensions>
+    </wpt>
+    <wpt lat="60.147433" lon="30.586183">
+        <name>02</name>
+        <sym>Flag, Green</sym>
+        <type>Waypoint</type>
+        <extensions>
+            <color>FF00FF00</color>
+        </extensions>
+    </wpt>
+    <wpt lat="60.145367" lon="30.582917">
+        <name>03</name>
+        <sym>Flag, Red</sym>
+        <type>Waypoint</type>
+        <extensions>
+            <color>FFFF0000</color>
+        </extensions>
+    </wpt>
+    <wpt lat="60.146433" lon="30.578650">
+        <name>04</name>
+        <sym>Flag, Yellow</sym>
+        <type>Waypoint</type>
+        <extensions>
+            <color>FFFFFF00</color>
+        </extensions>
+    </wpt>
+
+    <!-- Route -->
+    <rte>
+        <name>Основной маршрут</name>
+        <desc>Последовательное соединение точек 01-04 с возвратом</desc>
+        <rtept lat="60.148500" lon="30.581917">
+            <name>01</name>
+            <sym>Flag, Blue</sym>
+        </rtept>
+        <rtept lat="60.147433" lon="30.586183">
+            <name>02</name>
+            <sym>Flag, Green</sym>
+        </rtept>
+        <rtept lat="60.145367" lon="30.582917">
+            <name>03</name>
+            <sym>Flag, Red</sym>
+        </rtept>
+        <rtept lat="60.146433" lon="30.578650">
+            <name>04</name>
+            <sym>Flag, Yellow</sym>
+        </rtept>
+        <rtept lat="60.148500" lon="30.581917">
+            <name>01</name>
+            <sym>Flag, Blue</sym>
+            <type>Finish</type>
+        </rtept>
+    </rte>
+
+    <!-- Track -->
+    <trk>
+        <name>Трек маршрута</name>
+        <trkseg>
+            <trkpt lat="60.148500" lon="30.581917">
+                <ele>0</ele>
+                <time>2024-01-15T12:00:00Z</time>
+            </trkpt>
+            <trkpt lat="60.147433" lon="30.586183">
+                <ele>0</ele>
+                <time>2024-01-15T12:05:00Z</time>
+            </trkpt>
+            <trkpt lat="60.145367" lon="30.582917">
+                <ele>0</ele>
+                <time>2024-01-15T12:10:00Z</time>
+            </trkpt>
+            <trkpt lat="60.146433" lon="30.578650">
+                <ele>0</ele>
+                <time>2024-01-15T12:15:00Z</time>
+            </trkpt>
+            <trkpt lat="60.148500" lon="30.581917">
+                <ele>0</ele>
+                <time>2024-01-15T12:20:00Z</time>
+            </trkpt>
+        </trkseg>
+    </trk>
+</gpx>
