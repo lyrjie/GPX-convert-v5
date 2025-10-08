@@ -1,6 +1,7 @@
 package dev.lyrjie.gpxconvertv5
 
 import android.os.Bundle
+import android.view.inputmethod.EditorInfo
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
@@ -12,6 +13,9 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import dev.lyrjie.gpxconvertv5.databinding.ActivityMainBinding
 import kotlinx.coroutines.launch
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 class MainActivity : AppCompatActivity() {
 
@@ -39,7 +43,8 @@ class MainActivity : AppCompatActivity() {
         setContentView(binding.root)
         enableEdgeToEdge()
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            val systemBars =
+                insets.getInsets(WindowInsetsCompat.Type.systemBars() + WindowInsetsCompat.Type.ime())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
@@ -62,11 +67,19 @@ class MainActivity : AppCompatActivity() {
                     viewModel.events
                         .collect { event ->
                             when (event) {
-                                is MainViewModel.Event.ShareFile -> createFileLauncher.launch("converted_output.gpx")
+                                is MainViewModel.Event.ShareFile -> {
+                                    val fileName = SimpleDateFormat(dateFormat, Locale.getDefault())
+                                        .format(Date())
+                                    createFileLauncher.launch("$fileName.gpx")
+                                }
                             }
                         }
                 }
             }
         }
+    }
+
+    private companion object {
+        private const val dateFormat = "yyyy-MM-dd_HH-mm-ss"
     }
 }

@@ -1,5 +1,7 @@
 package dev.lyrjie.gpxconvertv5
 
+import java.util.Locale
+
 class Converter {
     fun convert(input: List<String>): String {
         val points = input.mapNotNull { parsePoint(it) }
@@ -10,6 +12,7 @@ class Converter {
             points.forEachIndexed { i, point ->
                 append(
                     "  <wpt lat=\"%.6f\" lon=\"%.6f\">\n".format(
+                        Locale.US,
                         point.latitude,
                         point.longitude
                     )
@@ -23,6 +26,7 @@ class Converter {
             points.forEach { point ->
                 append(
                     "    <rtept lat=\"%.6f\" lon=\"%.6f\"><name>${point.number}</name></rtept>\n".format(
+                        Locale.US,
                         point.latitude,
                         point.longitude
                     )
